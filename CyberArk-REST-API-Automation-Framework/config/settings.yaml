@@ -1,0 +1,11 @@
+vault:
+  url: "https://cyberark.example.com"
+  auth_method: "CyberArk"
+  verify_ssl: true
+
+logging:
+  level: "INFO"
+  file: "logs/framework.log"
+
+concurrency:
+  max_threads: 10

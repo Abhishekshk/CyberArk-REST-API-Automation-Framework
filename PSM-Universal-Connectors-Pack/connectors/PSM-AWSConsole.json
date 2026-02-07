@@ -1,0 +1,23 @@
+{
+    "Description": "This is a configuration snippet for a Chrome-based Web Connector (HTML5 Gateway compatible).",
+    "WebFormFields": {
+        "aws_account_id": {
+            "search_by": "id",
+            "value": "account"
+        },
+        "username_input": {
+            "search_by": "id",
+            "value": "username"
+        },
+        "password_input": {
+            "search_by": "id",
+            "value": "password"
+        },
+        "login_button": {
+            "search_by": "css",
+            "value": "#signin_button"
+        }
+    },
+    "LogonURL": "https://console.aws.amazon.com/console/home",
+    "BrowserPath": "Chrome"
+}

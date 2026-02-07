@@ -1,0 +1,36 @@
+# Policy for the "MyApp" application backend
+# This defines the machine identity and the secrets it needs.
+
+# 1. Define the Application Identity
+- !host
+  id: my-app/backend
+  annotations:
+    description: "The backend service for the customer portal"
+
+# 2. Define the Secrets
+- !variable
+  id: database/username
+  annotations:
+    description: "Username for the production PostgreSQL DB"
+
+- !variable
+  id: database/password
+  annotations:
+    description: "Password for the production PostgreSQL DB"
+
+# 3. Define the Layer (Group of hosts)
+- !layer
+  id: my-app-layer
+
+# 4. Add Host to Layer
+- !grant
+  role: !layer my-app-layer
+  member: !host my-app/backend
+
+# 5. Permit the Layer to Read the Secrets
+- !permit
+  role: !layer my-app-layer
+  privileges: [ read, execute ]
+  resources:
+    - !variable database/username
+    - !variable database/password

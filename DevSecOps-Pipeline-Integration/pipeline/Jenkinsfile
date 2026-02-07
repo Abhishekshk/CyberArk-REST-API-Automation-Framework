@@ -1,0 +1,35 @@
+pipeline {
+    agent any
+
+    environment {
+        CONJUR_APPLIANCE_URL = 'https://conjur.example.com'
+        CONJUR_ACCOUNT = 'myorg'
+        // Maps Conjur variable 'database/password' to env var 'DB_PASS'
+        DB_PASS = credentials('conjur-secret:database/password')
+    }
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building Application...'
+                sh 'docker build -t my-app:latest .'
+            }
+        }
+        
+        stage('Test Connection') {
+            steps {
+                // The secret is available as an environment variable here,
+                // securely injected by the Jenkins Conjur Plugin.
+                sh 'python tests/test_db_connection.py' 
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying to Staging...'
+                // Pass the secret to the running container
+                sh 'docker run -d -e DB_PASSWORD=$DB_PASS my-app:latest'
+            }
+        }
+    }
+}

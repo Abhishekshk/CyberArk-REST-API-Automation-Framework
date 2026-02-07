@@ -1,0 +1,15 @@
+<!-- 
+    Add this section to your PSMConfigureAppLocker.xml file.
+    Ensure strict mapping of the Publisher if signed, or Hash if unsigned.
+-->
+
+<Application Name="Oracle SQL Developer" Type="Exe" Path="C:\Program Files\Oracle\sqldeveloper\sqldeveloper.exe" Method="Path" />
+
+<!-- Allow the compiled AutoIt Dispatcher -->
+<Application Name="PSM-SQLDeveloper Dispatcher" Type="Exe" Path="C:\Program Files (x86)\CyberArk\PSM\Components\PSM-SQLDeveloper.exe" Method="Hash" />
+
+<!-- 
+    NOTE: If the application spawns child processes (e.g. Java), 
+    you must whitelist the JVM executable as well.
+-->
+<Application Name="Oracle JVM" Type="Exe" Path="C:\Program Files\Oracle\sqldeveloper\jdk\jre\bin\java.exe" Method="Path" />

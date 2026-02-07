@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Platform xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Name="Custom-Web-Portal-v2">
+  <Parameters>
+    <Parameter Name="DllName" Value="CyberArk.Extensions.Plugin.WebApp.dll" />
+    <Parameter Name="WebFormFieldsFile" Value="WebFormFields.ini" />
+    <Parameter Name="LogonURL" Value="https://portal.example.com/login" />
+    <Parameter Name="DriverFolder" Value="bin" />
+    <Parameter Name="BrowserPath" Value="C:\Program Files\Google\Chrome\Application\chrome.exe" />
+  </Parameters>
+  <AutomaticPasswordManagement>
+    <Prompts>
+       <!-- Custom error code mapping -->
+       <Prompt Id="AccountLocked" Match=".*Account is locked.*" Action="Error" Code="8001" />
+       <Prompt Id="BadPassword" Match=".*Invalid credentials.*" Action="Error" Code="8002" />
+    </Prompts>
+  </AutomaticPasswordManagement>
+</Platform>

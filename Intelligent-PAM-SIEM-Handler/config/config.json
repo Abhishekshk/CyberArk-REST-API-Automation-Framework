@@ -1,0 +1,19 @@
+{
+    "vault": {
+        "base_url": "https://cyberark.production.corp",
+        "auth_method": "CyberArk",
+        "username": "Automation_Admin"
+    },
+    "siem": {
+        "webhook_secret": "change_me_in_production",
+        "allowed_ips": [
+            "10.0.0.5",
+            "10.0.0.6"
+        ]
+    },
+    "response_mapping": {
+        "001": "handlers.threat_handler.rotate_password",
+        "002": "handlers.session_handler.terminate_session",
+        "003": "handlers.notification_handler.send_slack_alert"
+    }
+}
